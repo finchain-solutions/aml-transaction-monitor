@@ -1,0 +1,9 @@
+{
+  "base_currency": "USD",
+  "reporting_threshold": "10000",
+  "structuring": {"band_pct": 80, "count": 3, "window_days": 7, "score": 65},
+  "pass_through": {"minimum": "5000", "out_pct": 80, "window_hours": 48, "score": 55},
+  "high_risk_countries": ["IR", "KP", "MM"],
+  "travel_rule": {"threshold": "1000", "score": 40},
+  "hold_score": 70
+}
