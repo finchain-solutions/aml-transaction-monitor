@@ -14,7 +14,7 @@ from decimal import Decimal
 
 from . import rules
 from .investigator import InvestigatorUnavailable, RulesInvestigator, validate_report
-from .money import plain, to_minor
+from .money import exponent, plain, to_minor
 from .screening import Screener
 
 OPEN_CASE = ("open", "sar_proposed")
@@ -48,6 +48,8 @@ def build_config(overrides: dict | None = None) -> dict:
         else:
             cfg[key] = value
     base = cfg["base_currency"]
+    if exponent(base) != 2:  # amounts are compared in hundredths; JPY or USDC would shift every threshold
+        raise MonitorError("base_currency must have two decimals")
     cfg["reporting_threshold"] = to_minor(cfg["reporting_threshold"], base)
     for section in ("pass_through", "new_counterparty", "dormant"):
         cfg[section]["minimum"] = to_minor(cfg[section]["minimum"], base)

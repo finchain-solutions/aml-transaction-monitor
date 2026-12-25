@@ -118,7 +118,7 @@ POST /v1/screen
 python -m unittest discover -s tests -v
 ```
 
-17 tests cover screening, every control above, the rules, the Claude request shape with a fake client, the report
+19 tests cover screening, every control above, the rules, the Claude request shape with a fake client, the report
 guardrails and the HTTP API. CI runs them on Python 3.10–3.13.
 
 ## Related

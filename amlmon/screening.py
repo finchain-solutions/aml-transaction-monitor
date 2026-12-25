@@ -97,7 +97,7 @@ class Screener:
         def read(path):
             if not path:
                 return []
-            with open(path, newline="", encoding="utf-8") as fh:
+            with open(path, newline="", encoding="utf-8-sig") as fh:
                 return list(csv.DictReader(fh))
         return cls(read(names_path), read(wallets_path), **kw)
 

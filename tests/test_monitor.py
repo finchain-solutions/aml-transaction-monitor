@@ -2,6 +2,7 @@ import datetime as dt
 import json
 import os
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -62,8 +63,20 @@ class ScreeningTests(unittest.TestCase):
         self.assertEqual(s.screen_name("Volna Trade", "CA").strength, "possible")
         self.assertIsNone(s.screen_name("Marta Coffee Roasters"))
 
+    def test_list_saved_by_excel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "list.csv")
+            with open(path, "w", encoding="utf-8-sig") as fh:  # with a byte order mark
+                fh.write("id,name,aliases,country,program\nX1,Volna Trade,,IR,TEST\n")
+            self.assertEqual(Screener.from_csv(path).screen_name("Volna Trade").list_id, "X1")
+
 
 class RuleTests(unittest.TestCase):
+    def test_base_currency_needs_two_decimals(self):
+        for currency in ("JPY", "USDC"):
+            with self.assertRaises(MonitorError):
+                build_config({"base_currency": currency})
+
     def test_structuring_needs_three(self):
         m = monitor()
         self.assertNotIn("structuring", rules_of(m.screen(txn("9500.00"))))
